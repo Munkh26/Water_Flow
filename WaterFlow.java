@@ -2,9 +2,9 @@
 //Date: 11/23/2026
 //Description: It checks if the water can flow off to one of the sides of the rectangular array.
 
-public class water_flow {
+public class WaterFlow {
 
-    public void main(String[] args) {
+    public static void main(String[] args) {
         int[][] map = {
             {100, 200, 200, 200, 200, 200, 200, 200, 200, 200},
             {200, 200, 200, 200, 200, 200, 200, 200, 200, 200},
@@ -22,19 +22,26 @@ public class water_flow {
 
     }
 
-    public boolean canFlowOff(int[][] map, int row, int col) {
+    public static boolean canFlowOff(int[][] map, int row, int col) {
+        if (map == null || map.length == 0 || row < 0 || row >= map.length) {
+            return false;
+        }
+        if (map[row] == null || col < 0 || col >= map[row].length) {
+            return false;
+        }
         if (row == 0 || col == 0 || row == map.length - 1 || col == map[row].length - 1) {
             return true;
         }
+
         boolean checkUp = false;
         boolean checkDown = false;
         boolean checkRight = false;
         boolean checkLeft = false;
 
-        if (row - 1 >= 0 && map[row][col] > map[row - 1][col]) {
+        if (row - 1 >= 0 && map[row - 1] != null && col < map[row - 1].length && map[row][col] > map[row - 1][col]) {
             checkUp = canFlowOff(map, row - 1, col);
         }
-        if (row + 1 < map.length && map[row][col] > map[row + 1][col]) {
+        if (row + 1 < map.length && map[row + 1] != null && col < map[row + 1].length && map[row][col] > map[row + 1][col]) {
             checkDown = canFlowOff(map, row + 1, col);
         }
         if (col - 1 >= 0 && map[row][col] > map[row][col - 1]) {
