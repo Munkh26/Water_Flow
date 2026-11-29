@@ -4,6 +4,7 @@
 
 public class WaterFlow {
 
+    // Allows to run test cases
     public static void main(String[] args) {
         int[][] map = {
             {100, 200, 200, 200, 200, 200, 200, 200, 200, 200},
@@ -19,9 +20,14 @@ public class WaterFlow {
 
         };
         System.out.println(canFlowOff(map, 4, 5));
+        System.out.println(canFlowOff(map, 0, 0));
+        System.out.println(canFlowOff(map, 1, 1));  
+        System.out.println(canFlowOff(map, -1, 2));
+        System.out.println(canFlowOff(null, 0, 0));
 
     }
 
+    // It checks if given a coordinate, if it can move from its position up/down/left/right to get to smaller value and reach the most up/down/left/right position of the map
     public static boolean canFlowOff(int[][] map, int row, int col) {
         if (map == null || map.length == 0 || row < 0 || row >= map.length) {
             return false;
